@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clitoapi"
+version = "0.1.0"
+description = "Local OpenAI-compatible API gateway and client (ClitoAPI)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "ClitoAPI contributors" }]
+keywords = ["openai", "api", "gateway", "cli", "codex"]
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8.0", "pytest>=8.0.0"]
+
+[project.scripts]
+clitoapi = "clitoapi.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/example/codex-claude-clitoapi"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
